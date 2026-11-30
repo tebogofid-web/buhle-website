@@ -1,0 +1,177 @@
+:root{
+  --navy:#232d78; --navy-deep:#161d52; --gold:#c9a44c; --gold-text:#8a6a14;
+  --ivory:#faf8f3; --stone:#efebe1; --line:#ddd7c8; --ink:#1d2140; --muted:#586079;
+  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --sans:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.7;font-size:17px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;color:var(--navy-deep)}
+h2{font-size:clamp(2.3rem,4.6vw,3.4rem);max-width:18ch}
+h3{font-size:1.7rem}
+p+p{margin-top:14px}
+.lead{color:var(--muted);max-width:60ch;margin-top:18px;font-size:1.06rem}
+.btn{display:inline-block;background:var(--gold);color:var(--navy-deep);font-weight:600;font-size:1rem;letter-spacing:.02em;text-decoration:none;padding:14px 30px;border:2px solid var(--gold);cursor:pointer;font-family:var(--sans);transition:background .15s,color .15s}
+.btn:hover{background:var(--navy-deep);border-color:var(--navy-deep);color:#fff}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.btn.line:hover{background:#fff;color:var(--navy-deep);border-color:#fff}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--navy-deep);border-color:var(--navy-deep)}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:50px;width:auto}
+.brand b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--navy-deep);letter-spacing:.14em;line-height:1}
+.brand small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.04em;margin-top:4px}
+nav{display:flex;align-items:center;gap:28px}
+nav a:not(.btn){text-decoration:none;font-weight:500;font-size:.96rem;color:var(--ink)}
+nav a:not(.btn):hover{color:var(--gold-text)}
+nav .btn{padding:9px 20px;font-size:.94rem}
+
+/* Hero */
+.hero{position:relative;color:#fff;min-height:min(86vh,720px);display:flex;align-items:center;overflow:hidden;background:var(--navy-deep)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/hero-excavator.jpg) center/cover;transform:scaleX(-1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(22,29,82,.94) 0%,rgba(22,29,82,.8) 38%,rgba(22,29,82,.22) 78%,rgba(22,29,82,.05) 100%)}
+.hero .wrap{position:relative;z-index:1;padding:90px 0 130px}
+.hero h1{color:#fff;font-size:clamp(2.9rem,7vw,5.6rem);max-width:13ch;font-weight:600}
+.hero p{max-width:52ch;font-size:1.2rem;color:#e3e6f5;margin:24px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Credentials bar, overlapping the hero */
+.creds{position:relative;z-index:2;margin-top:-58px}
+.creds .wrap{background:#fff;border-top:4px solid var(--gold);box-shadow:0 18px 40px -22px rgba(22,29,82,.45);display:grid;grid-template-columns:repeat(4,1fr)}
+.cred{padding:26px 26px;border-left:1px solid var(--line)}
+.cred:first-child{border-left:0}
+.cred b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--navy-deep);line-height:1.15}
+.cred span{font-size:.9rem;color:var(--muted)}
+
+section{padding:clamp(64px,9vw,110px) 0}
+
+/* About */
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:center}
+.logo-card{background:#fff;border:1px solid var(--line);padding:34px;box-shadow:14px 14px 0 var(--stone)}
+.logo-card img{width:100%}
+.facts{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;border-top:1px solid var(--line);padding-top:26px}
+.facts dt{font-size:.85rem;color:var(--muted)}
+.facts dd{font-family:var(--serif);font-size:1.3rem;color:var(--navy-deep);font-weight:600;line-height:1.25}
+
+/* Services */
+.services{background:#fff;border-block:1px solid var(--line)}
+.rows{margin-top:56px;display:grid;gap:72px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.row.flip .pic{order:2}
+.pic{position:relative}
+.pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pic::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--gold);z-index:-1}
+.row.flip .pic::after{inset:16px 16px -16px -16px}
+.row ul{list-style:none;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.row li{padding-left:24px;position:relative;font-weight:500;font-size:.98rem}
+.row li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:2px;background:var(--gold)}
+.also{margin-top:72px;background:var(--stone);padding:38px 42px;display:grid;grid-template-columns:1fr 2fr;gap:36px;align-items:center}
+.also h3{font-size:1.8rem}
+.also div{display:flex;flex-wrap:wrap;gap:10px}
+.also span{background:#fff;border:1px solid var(--line);padding:7px 16px;font-weight:500;font-size:.95rem}
+
+/* Photo band */
+.band{position:relative;color:#fff;background:var(--navy-deep);overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:url(assets/civil-works.jpg) center 62%/cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,29,82,.93),rgba(22,29,82,.78) 60%,rgba(22,29,82,.55))}
+.band .wrap{position:relative;z-index:1}
+.band h2{color:#fff}
+.band .lead{color:#dfe3f5}
+.why{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.why div{padding:6px 30px 6px 0;margin-right:30px;border-right:1px solid rgba(255,255,255,.28)}
+.why div:last-child{border-right:0;margin-right:0}
+.why h3{color:var(--gold);font-size:1.6rem;margin-bottom:8px}
+.why p{color:#e6e9f7;font-size:.98rem}
+
+/* Vision */
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px}
+.vm div{border-top:3px solid var(--gold);padding-top:22px}
+.vm p{color:var(--muted)}
+.values{margin-top:44px;display:flex;flex-wrap:wrap;gap:10px}
+.values span{border:1px solid var(--navy);color:var(--navy);padding:7px 18px;font-weight:500;font-size:.96rem}
+
+/* Safety & compliance */
+.tint{background:var(--stone)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.checks{list-style:none;margin-top:26px;display:grid;gap:14px}
+.checks li{padding-left:34px;position:relative}
+.checks li::before{content:"";position:absolute;left:2px;top:8px;width:16px;height:9px;border-left:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(-45deg)}
+.panel{background:#fff;padding:36px;border-left:5px solid var(--navy)}
+.panel h3{margin-bottom:10px}
+.panel p{color:var(--muted)}
+.panel+.panel{margin-top:24px}
+
+/* Management & equipment */
+.mgmt{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.photo-small{margin-top:30px}
+.photo-small img{width:100%;aspect-ratio:16/10;object-fit:cover}
+
+/* Quote */
+.quote{background:var(--navy-deep);color:#fff}
+.quote h2{color:#fff}
+.qgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.quote .lead{color:#d6daf0}
+.contact{margin-top:32px;display:grid;gap:14px}
+.contact div{border-left:3px solid var(--gold);padding-left:16px}
+.contact small{display:block;color:#aab0d8;font-size:.82rem}
+.contact a{font-weight:500;text-underline-offset:3px;overflow-wrap:anywhere}
+form{background:#fff;color:var(--ink);padding:36px;display:grid;gap:16px;border-top:5px solid var(--gold)}
+label{display:grid;gap:6px;font-weight:500;font-size:.94rem}
+input,select,textarea{font:inherit;padding:12px 13px;border:1px solid #c9c4b4;background:var(--ivory);color:var(--ink);width:100%;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);outline:2px solid var(--gold)}
+textarea{min-height:120px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{font-size:.85rem;color:var(--muted)}
+
+footer{background:#fff;border-top:4px solid var(--gold);padding:44px 0;font-size:.94rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+footer img{height:84px;width:auto}
+footer b{color:var(--navy-deep)}
+
+@media (max-width:860px){
+  nav a:not(.btn){display:none}
+  .brand small{display:none}
+  .creds .wrap{grid-template-columns:1fr 1fr}
+  .cred:nth-child(3){border-left:0}
+  .cred:nth-child(n+3){border-top:1px solid var(--line)}
+  .about,.row,.two,.mgmt,.qgrid,.vm,.also,.r2,.why{grid-template-columns:1fr}
+  .about,.two,.mgmt,.qgrid,.vm{gap:44px}
+  .row{gap:40px}
+  .row.flip .pic{order:0}
+  .pic::after,.row.flip .pic::after{inset:12px -10px -12px 10px}
+  .why div{border-right:0;margin-right:0;padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.28)}
+  .why div:last-child{border-bottom:0}
+  .also{padding:28px}
+  .hero::after{background:linear-gradient(180deg,rgba(22,29,82,.9),rgba(22,29,82,.7))}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Services page */
+.pagehero{position:relative;color:#fff;background:var(--navy-deep);overflow:hidden;padding:clamp(70px,10vw,120px) 0}
+.pagehero::before{content:"";position:absolute;inset:0;background:url(assets/civil-works.jpg) center 60%/cover}
+.pagehero::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(22,29,82,.95),rgba(22,29,82,.8) 55%,rgba(22,29,82,.5))}
+.pagehero .wrap{position:relative;z-index:1}
+.pagehero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.6rem);max-width:14ch}
+.pagehero p{max-width:56ch;color:#e3e6f5;font-size:1.15rem;margin-top:20px}
+.crumbs{font-size:.9rem;color:#c9cfee;margin-bottom:18px}
+.crumbs a{text-underline-offset:3px}
+.svcpage .rows{margin-top:0}
+.svcpage .row{padding-block:6px}
+.row h3 + .lead{margin-top:10px}
+.cta-band{background:var(--stone);text-align:center}
+.cta-band h2{margin-inline:auto}
+.cta-band .lead{margin-inline:auto}
+.cta-band .cta{justify-content:center;margin-top:30px}
+.btn.outline{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn.outline:hover{background:var(--navy);color:#fff}
+@media (prefers-reduced-motion:no-preference){.btn{transition:background .15s,color .15s}}
+
